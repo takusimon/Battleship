@@ -1,5 +1,5 @@
 {
-  "name": "webdev_temp",
+  "name": "Battleship",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,8 +8,8 @@
     "build": "webpack --config webpack.prod.js",
     "deploy": "git subtree push --prefix dist origin gh-pages",
     "format": "prettier . --write",
-   "check": "eslint ./src ",
-    "test": "jest -- ./src/js/tests"
+    "check": "eslint ./src ",
+    "test": "jest ./tests"
   },
   "keywords": [],
   "author": "",
