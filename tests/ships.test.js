@@ -1,5 +1,4 @@
-import { experiments } from "webpack";
-import { Ship } from "../src/js/ships.js";
+import { Ship } from "../src/js/ship.js";
 
 describe("Test Ships functionality", () => {
   let carrierShip;
@@ -27,7 +26,7 @@ describe("Test Ships functionality", () => {
     expect(carrierShip.getHits()).toBe(5);
   });
 
-  test("Sink ship when hits matches length",() => {
+  test("Sink ship when hits matches length", () => {
     carrierShip.hit();
     carrierShip.hit();
     expect(carrierShip.isSunk()).toBe(false);
@@ -36,5 +35,5 @@ describe("Test Ships functionality", () => {
     carrierShip.hit();
 
     expect(carrierShip.isSunk()).toBe(true);
-  })
+  });
 });

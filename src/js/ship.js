@@ -22,6 +22,10 @@ class Ship {
   isSunk() {
     return this.#sunk;
   }
+
+  getLength() {
+    return this.#length;
+  }
 }
 
 
