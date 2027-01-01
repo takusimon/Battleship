@@ -11,7 +11,9 @@ class GameBoard {
   #placedShips = [];
   #missedAttacks = new Set();
 
-  placeShip(coordinates, arrangement, ship) {
+
+  placeShip(coordinates, arrangement) {
+    const ship = this.#unplacedShips[0];
     const shipCoordinates = getShipCoordinates(
       coordinates,
       arrangement,
@@ -28,9 +30,8 @@ class GameBoard {
     for (const [x, y] of shipCoordinates) {
       this.#grid[x][y].ship = ship;
     }
-    const index = this.#unplacedShips.findIndex((s) => s === ship);
 
-    this.#unplacedShips.splice(index, 1);
+    this.#unplacedShips.shift();
     this.#placedShips.push(ship);
   }
 
@@ -54,14 +55,26 @@ class GameBoard {
     }
   }
 
-  allShipsSunk(){
-    for (const ship of this.#placedShips){
-      if (ship.isSunk() === false){
+  allShipsSunk() {
+    for (const ship of this.#placedShips) {
+      if (ship.isSunk() === false) {
         return false;
       }
     }
     return true;
   }
+
+  getUnplacedShips() {
+    return [...this.#unplacedShips];
+  }
+
+  getShipAt([x, y]) {
+    return this.#grid[x][y].ship;
+  }
+
+  getMissedAttacks() {
+    return new Set(this.#missedAttacks);
+  }
 }
 
-export {GameBoard};
+export { GameBoard };
