@@ -1,11 +1,19 @@
 import { Ship } from "./ship.js";
 
 function cell() {
-  return { ship: null, attacked: false };
+  return {
+    ship: null,
+    attacked: false,
+    state() {
+      if (!this.attacked) return "";
+
+      return this.ship === null ? "miss" : "hit";
+    },
+  };
 }
 
-function areCellsAvailable(shipCoordinates,grid){
-  return shipCoordinates.every(([x,y]) => grid[x][y].ship === null)
+function areCellsAvailable(shipCoordinates, grid) {
+  return shipCoordinates.every(([x, y]) => grid[x][y].ship === null);
 }
 
 function makeGrid() {
@@ -59,4 +67,4 @@ function getShipCoordinates([x, y], arrangement, length) {
   }
 }
 
-export { cell, makeGrid, makeShips, getShipCoordinates,areCellsAvailable};
+export { cell, makeGrid, makeShips, getShipCoordinates, areCellsAvailable };
