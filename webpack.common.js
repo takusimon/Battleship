@@ -38,6 +38,7 @@ export default {
 	    generator:{
 		filename:"fonts/[name].[contenthash].[ext]",
 	    },
+  }
     ],
   },
 };

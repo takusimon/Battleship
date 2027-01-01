@@ -30,7 +30,7 @@ function makeGrid() {
 }
 
 function makeShips() {
-  const shipLengths = [5, 4, 4, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2];
+  const shipLengths = [5, 4,3,3,2];
   const ships = [];
 
   for (let shipLength of shipLengths) {

@@ -1,0 +1,19 @@
+/* reset.css */
+@import "./reset.css";
+
+#grid-section {
+  display:flex;
+  gap:3rem;
+}
+.grid-container {
+  border: 1px solid black;
+  display:grid;
+  grid-template-columns: repeat(10,1fr);
+}
+
+.cell {
+  border:1px solid black;
+  width:50px;
+  height:50px;
+}
+

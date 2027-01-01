@@ -75,6 +75,10 @@ class GameBoard {
   getMissedAttacks() {
     return new Set(this.#missedAttacks);
   }
+
+  getGrid(){
+    return this.#grid;
+  }
 }
 
 export { GameBoard };

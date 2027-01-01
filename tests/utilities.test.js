@@ -37,8 +37,8 @@ describe('Test ships',()=>{
     expect(ships[0].getLength()).toBe(5);
   })
 
-  test('Fleet should consist of 15 ships',()=>{
-    expect(ships.length).toBe(15);
+  test('Fleet should consist of 5 ships',()=>{
+    expect(ships.length).toBe(5);
   })
   test('Last Ship must be of length 2',()=>{
     expect(ships.at(-1).getLength()).toBe(2);
